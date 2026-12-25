@@ -104,6 +104,92 @@
             {{-- TODO 10: Lengkapi form pencarian, filter status/penerbit, dan sorting di bawah ini --}}
             <div class="row justify-content-center mt-4">
                 <div class="col-lg-11">
+                    <form action="{{ route('home') }}"
+                        method="GET"
+                        class="card shadow-sm border-0 p-3 bg-light text-start">
+
+                        <div class="row g-2 align-items-center">
+                            <div class="col-md-4">
+                                <input
+                                    type="text"
+                                    name="search"
+                                    class="form-control"
+                                    placeholder="Cari judul, penulis, atau penerbit"
+                                    value="{{ request('search') }}"
+                                >
+                            </div>
+
+                            <div class="col-md-3">
+                                <select name="penerbit" class="form-select">
+                                    <option value="">Semua Penerbit</option>
+
+                                    @foreach($listPenerbit as $penerbit)
+                                        <option
+                                            value="{{ $penerbit }}"
+                                            {{ request('penerbit') === $penerbit ? 'selected' : '' }}
+                                        >
+                                            {{ $penerbit }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="col-md-2">
+                                <select name="status" class="form-select">
+                                    <option value="">Semua Status</option>
+                                    <option value="tersedia"
+                                        {{ request('status') === 'tersedia' ? 'selected' : '' }}>
+                                        Tersedia
+                                    </option>
+                                    <option value="habis"
+                                        {{ request('status') === 'habis' ? 'selected' : '' }}>
+                                        Stok Habis
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-2">
+                                <select name="sort" class="form-select">
+                                    <option value="">Terbaru</option>
+                                    <option value="judul_asc"
+                                        {{ request('sort') === 'judul_asc' ? 'selected' : '' }}>
+                                        Judul A-Z
+                                    </option>
+                                    <option value="judul_desc"
+                                        {{ request('sort') === 'judul_desc' ? 'selected' : '' }}>
+                                        Judul Z-A
+                                    </option>
+                                    <option value="tahun_desc"
+                                        {{ request('sort') === 'tahun_desc' ? 'selected' : '' }}>
+                                        Tahun Terbaru
+                                    </option>
+                                    <option value="tahun_asc"
+                                        {{ request('sort') === 'tahun_asc' ? 'selected' : '' }}>
+                                        Tahun Terlama
+                                    </option>
+                                    <option value="stok_desc"
+                                        {{ request('sort') === 'stok_desc' ? 'selected' : '' }}>
+                                        Stok Terbanyak
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-1 d-flex gap-1">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-search"></i>
+                                </button>
+
+                                <a href="{{ route('home') }}"
+                                class="btn btn-outline-secondary">
+                                    <i class="bi bi-arrow-counterclockwise"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="row justify-content-center mt-4">
+                <div class="col-lg-11">
                     <form action="{{ url()->current() }}" method="GET" class="card shadow-sm border-0 p-3 bg-light text-start">
                         <div class="row g-2 align-items-center">
                             {{-- Input Pencarian --}}
